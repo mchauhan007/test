@@ -1,0 +1,9 @@
+FROM atlassian/bamboo-agent-base:9.3.0
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
+         git git-lfs \
+         openssh-client \
+         openjdk-11-jdk-headless \
+         build-essential \
+    && apt-get clean autoclean && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
